@@ -18,6 +18,14 @@ class ChessPieceColorError(ChessPieceError):
     pass
 
 
+class ChessMoveError(ChessError):
+    pass
+
+
+class ChessMoveNeedFigureInfo(ChessMoveError):
+    pass
+
+
 # Пешка
 class Pawn(Chess):
     def __init__(self, x: int, y: int, color: str, board: ChessBoard, /):
@@ -45,47 +53,71 @@ class Pawn(Chess):
     def __moves__(self):
         res = []
         if self.color == "black":
-            if self.is_first:
-                if self.board.board[self.x + 2][self.y] is None:
+            if self.is_first and self.x + 2 <= 7:
+                if (
+                    self.board.board[self.x + 1][self.y] is None
+                    and self.board.board[self.x + 2][self.y] is None
+                ):
                     res.append((self.x + 2, self.y))
             if self.x + 1 <= 7 and self.board.board[self.x + 1][self.y] is None:
                 res.append((self.x + 1, self.y))
             if (
                 self.x + 1 <= 7
-                and self.y <= 7
+                and self.y + 1 <= 7
                 and self.board.board[self.x + 1][self.y + 1] is not None
+                and self.board.board[self.x + 1][self.y + 1].color != self.color
             ):
                 res.append((self.x + 1, self.y + 1))
             if (
                 self.x + 1 <= 7
-                and self.y >= 0
+                and self.y - 1 >= 0
                 and self.board.board[self.x + 1][self.y - 1] is not None
+                and self.board.board[self.x + 1][self.y - 1].color != self.color
             ):
                 res.append((self.x + 1, self.y - 1))
         else:
-            if self.is_first:
-                if self.board.board[self.x - 2][self.y] is None:
+            if self.is_first and self.x - 2 >= 0:
+                if (
+                    self.board.board[self.x - 1][self.y] is None
+                    and self.board.board[self.x - 2][self.y] is None
+                ):
                     res.append((self.x - 2, self.y))
             if self.x - 1 >= 0 and self.board.board[self.x - 1][self.y] is None:
                 res.append((self.x - 1, self.y))
             if (
                 self.x - 1 >= 0
-                and self.y <= 7
+                and self.y + 1 <= 7
                 and self.board.board[self.x - 1][self.y + 1] is not None
+                and self.board.board[self.x - 1][self.y + 1].color != self.color
             ):
                 res.append((self.x - 1, self.y + 1))
             if (
                 self.x - 1 >= 0
-                and self.y >= 0
+                and self.y - 1 >= 0
                 and self.board.board[self.x - 1][self.y - 1] is not None
+                and self.board.board[self.x - 1][self.y - 1].color != self.color
             ):
                 res.append((self.x - 1, self.y - 1))
         return tuple(res)
 
-    def __player_move__(self, x: int, y: int):
+    def __player_move__(self, x: int, y: int, what_figure=None):
         if (x, y) in self.__moves__():
+            check = 7 if self.color == "black" else 0
+            if check == x:
+                if what_figure is None:
+                    raise ChessMoveNeedFigureInfo("Need third argument")
+                elif what_figure in [Bishop, Rook, Knight, Queen]:
+                    self.board.board[self.x][self.y] = None
+                    self.board.board[x][y] = what_figure(x, y, self.color, self.board)
+                    return True
+                else:
+                    raise ChessMoveNeedFigureInfo("Figure is invalid")
+            self.board.board[self.x][self.y] = None
             self.x = x
             self.y = y
+            self.board.board[x][y] = self
+            self.is_first = False
+            return True
         else:
             return False
 
