@@ -28,7 +28,7 @@ class ChessMoveNeedFigureInfo(ChessMoveError):
 
 # Пешка
 class Pawn(Chess):
-    def __init__(self, x: int, y: int, color: str, board: ChessBoard, /):
+    def __init__(self, x: int, y: int, color: str, board: "ChessBoard", /):
         self.is_first = True
         if x not in range(8) or y not in range(8):
             raise ChessPiecePositionError(f"Invalid position for Pawn: X: {x}, Y: {y}")
