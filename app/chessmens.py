@@ -51,11 +51,11 @@ class Pawn(Chess):
         self.board = board
 
     def __to_list__(self):
-        return [self.x, self.y, self.color, self.board, type(self), self.is_first]
+        return [self.x, self.y, self.color, type(self), self.is_first]
 
     @classmethod
-    def __from_list__(cls, l: list):
-        res = cls(l[0], l[1], l[2], l[3])
+    def __from_list__(cls, l: list, board):
+        res = cls(l[0], l[1], l[2], board)
         res.is_first = l[5]
         return res
 
@@ -161,11 +161,11 @@ class Bishop(Chess):
         self.board = board
 
     def __to_list__(self):
-        return [self.x, self.y, self.color, self.board, type(self)]
+        return [self.x, self.y, self.color, type(self)]
 
     @classmethod
-    def __from_list__(cls, l: list):
-        return cls(l[0], l[1], l[2], l[3])
+    def __from_list__(cls, l: list, board):
+        return cls(l[0], l[1], l[2], board)
 
     def __str__(self):
         return "B"
@@ -196,11 +196,11 @@ class Rook(Chess):
         self.board = board
 
     def __to_list__(self):
-        return [self.x, self.y, self.color, self.board, type(self)]
+        return [self.x, self.y, self.color, type(self)]
 
     @classmethod
-    def __from_list__(cls, l: list):
-        return cls(l[0], l[1], l[2], l[3])
+    def __from_list__(cls, l: list, board):
+        return cls(l[0], l[1], l[2], board)
 
     def __moves__(self):
         x = True
@@ -293,11 +293,11 @@ class Knight(Chess):
         self.board = board
 
     def __to_list__(self):
-        return [self.x, self.y, self.color, self.board, type(self)]
+        return [self.x, self.y, self.color, type(self)]
 
     @classmethod
-    def __from_list__(cls, l: list):
-        return cls(l[0], l[1], l[2], l[3])
+    def __from_list__(cls, l: list, board):
+        return cls(l[0], l[1], l[2], board)
 
     def __str__(self):
         return "N"
@@ -328,11 +328,11 @@ class Queen(Chess):
         self.board = board
 
     def __to_list__(self):
-        return [self.x, self.y, self.color, self.board, type(self)]
+        return [self.x, self.y, self.color, type(self)]
 
     @classmethod
-    def __from_list__(cls, l: list):
-        return cls(l[0], l[1], l[2], l[3])
+    def __from_list__(cls, l: list, board):
+        return cls(l[0], l[1], l[2], board)
 
     def __str__(self):
         return "Q"
@@ -363,11 +363,11 @@ class King(Chess):
         self.board = board
 
     def __to_list__(self):
-        return [self.x, self.y, self.color, self.board, type(self)]
+        return [self.x, self.y, self.color, type(self)]
 
     @classmethod
-    def __from_list__(cls, l: list):
-        return cls(l[0], l[1], l[2], l[3])
+    def __from_list__(cls, l: list, board):
+        return cls(l[0], l[1], l[2], board)
 
     def __moves__(self):
         res = []
@@ -460,7 +460,7 @@ class King(Chess):
 
 class ChessBoard(Chess):
 
-    def __init__(self, board: None):
+    def __init__(self, board=None):
         DEFAULT_CHESS_BOARD = [
             [
                 Rook(0, 0, "black", self),
@@ -510,26 +510,26 @@ class ChessBoard(Chess):
         self.board = DEFAULT_CHESS_BOARD if board is None else board
 
     def __to_list__(self):
-        res = []
-        for row in self.board.board:
-            tmp = []
-            for check in row:
-                if check is not None:
-                    tmp.append(check.__to_list__())
-                else:
-                    tmp.append(check)
-            res.append(tmp)
-        return res
+        return [
+            [piece.__to_list__() if piece is not None else None for piece in row]
+            for row in self.board
+        ]
 
     @classmethod
-    def __from_list__(self, l: list):
-        res = []
-        for row in l:
-            tmp = []
-            for check in row:
-                if check is not None:
-                    tmp.append(check[4].__from_list__(check))
+    def __from_list__(cls, data):
+        board_obj = cls.__new__(cls)
+        board_obj.board = []
+
+        matrix = []
+        for row in data:
+            new_row = []
+            for item in row:
+                if item is None:
+                    new_row.append(None)
                 else:
-                    tmp.append(check)
-            res.append(tmp)
-        return res
+                    piece_cls = item[3]
+                    new_row.append(piece_cls.__from_list__(item, board_obj))
+            matrix.append(new_row)
+
+        board_obj.board = matrix
+        return board_obj
