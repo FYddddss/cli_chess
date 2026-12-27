@@ -56,7 +56,7 @@ class Pawn(Chess):
     @classmethod
     def __from_list__(cls, l: list, board):
         res = cls(l[0], l[1], l[2], board)
-        res.is_first = l[5]
+        res.is_first = l[4]
         return res
 
     def __moves__(self):
