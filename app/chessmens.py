@@ -173,6 +173,68 @@ class Rook(Chess):
             )
         self.board = board
 
+    def __moves__(self):
+        x = True
+        y = True
+        x_rev = True
+        y_rev = True
+        res = []
+        for check in range(1, 8):
+            if x:
+                if self.x + check <= 7:
+                    if self.board.board[self.x + check][self.y] is None:
+                        res.append((self.x + check, self.y))
+                    elif self.board.board[self.x + check][self.y].color != self.color:
+                        res.append((self.x + check, self.y))
+                        x = False
+                    else:
+                        x = False
+                else:
+                    x = False
+            if x_rev:
+                if self.x - check >= 0:
+                    if self.board.board[self.x - check][self.y] is None:
+                        res.append((self.x - check, self.y))
+                    elif self.board.board[self.x - check][self.y].color != self.color:
+                        res.append((self.x - check, self.y))
+                        x_rev = False
+                    else:
+                        x_rev = False
+                else:
+                    x_rev = False
+            if y:
+                if self.y + check <= 7:
+                    if self.board.board[self.x][self.y + check] is None:
+                        res.append((self.x, self.y + check))
+                    elif self.board.board[self.x][self.y + check].color != self.color:
+                        res.append((self.x, self.y + check))
+                        y = False
+                    else:
+                        y = False
+                else:
+                    y = False
+            if y_rev:
+                if self.y - check >= 0:
+                    if self.board.board[self.x][self.y - check] is None:
+                        res.append((self.x, self.y - check))
+                    elif self.board.board[self.x][self.y - check].color != self.color:
+                        res.append((self.x, self.y - check))
+                        y_rev = False
+                    else:
+                        y_rev = False
+                else:
+                    y_rev = False
+        return res
+
+    def __player_move__(self, x, y):
+        if (x, y) in self.__moves__():
+            self.board.board[self.x][self.y] = None
+            self.x, self.y = x, y
+            self.board.board[x][y] = self
+            return True
+        else:
+            return False
+
 
 # Конь
 class Knight(Chess):
