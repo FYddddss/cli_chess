@@ -2,29 +2,220 @@ class Chess:
     pass
 
 
-class ChessBoard(Chess):
+class ChessError(Exception):
     pass
 
 
+class ChessPieceError(ChessError):
+    pass
+
+
+class ChessPiecePositionError(ChessPieceError):
+    pass
+
+
+class ChessPieceColorError(ChessPieceError):
+    pass
+
+
+# Пешка
 class Pawn(Chess):
-    pass
+    def __init__(self, x: int, y: int, color: str, board: ChessBoard, /):
+        if x not in range(8) or y not in range(8):
+            raise ChessPiecePositionError(f"Invalid position for Pawn: X: {x}, Y: {y}")
+        self.x = x
+        self.y = y
+        if type(color) is not str:
+            raise ChessPieceColorError(
+                f"Invalid color for Pawn, excepted 'white' or 'black' gived {color}"
+            )
+        elif color not in ["white", "black"]:
+            raise ChessPieceColorError(
+                f"Invalid color for Pawn, excepted 'white' or 'black' gived {color}"
+            )
+        else:
+            self.color = color
+        if type(board) is not ChessBoard:
+            raise ChessPieceError(
+                f"Invalid ChessBoard for Pawn, excepted ChessBoard gived {board}"
+            )
+        self.board = board
 
 
+# Слон
 class Bishop(Chess):
-    pass
+    def __init__(self, x: int, y: int, color: str, board: "ChessBoard", /):
+        if x not in range(8) or y not in range(8):
+            raise ChessPiecePositionError(
+                f"Invalid position for Bishop: X: {x}, Y: {y}"
+            )
+        self.x = x
+        self.y = y
+
+        if type(color) is not str:
+            raise ChessPieceColorError(
+                f"Invalid color for Bishop, expected 'white' or 'black', given {color!r}"
+            )
+        if color not in ("white", "black"):
+            raise ChessPieceColorError(
+                f"Invalid color for Bishop, expected 'white' or 'black', given {color!r}"
+            )
+        self.color = color
+
+        if type(board) is not ChessBoard:
+            raise ChessPieceError(
+                f"Invalid ChessBoard for Bishop, expected ChessBoard, given {board!r}"
+            )
+        self.board = board
 
 
+# Ладья
 class Rook(Chess):
-    pass
+    def __init__(self, x: int, y: int, color: str, board: "ChessBoard", /):
+        if x not in range(8) or y not in range(8):
+            raise ChessPiecePositionError(f"Invalid position for Rook: X: {x}, Y: {y}")
+        self.x = x
+        self.y = y
+
+        if type(color) is not str:
+            raise ChessPieceColorError(
+                f"Invalid color for Rook, expected 'white' or 'black', given {color!r}"
+            )
+        if color not in ("white", "black"):
+            raise ChessPieceColorError(
+                f"Invalid color for Rook, expected 'white' or 'black', given {color!r}"
+            )
+        self.color = color
+
+        if type(board) is not ChessBoard:
+            raise ChessPieceError(
+                f"Invalid ChessBoard for Rook, expected ChessBoard, given {board!r}"
+            )
+        self.board = board
 
 
+# Конь
 class Knight(Chess):
-    pass
+    def __init__(self, x: int, y: int, color: str, board: "ChessBoard", /):
+        if x not in range(8) or y not in range(8):
+            raise ChessPiecePositionError(f"Invalid position for Rook: X: {x}, Y: {y}")
+        self.x = x
+        self.y = y
+
+        if type(color) is not str:
+            raise ChessPieceColorError(
+                f"Invalid color for Rook, expected 'white' or 'black', given {color!r}"
+            )
+        if color not in ("white", "black"):
+            raise ChessPieceColorError(
+                f"Invalid color for Rook, expected 'white' or 'black', given {color!r}"
+            )
+        self.color = color
+
+        if type(board) is not ChessBoard:
+            raise ChessPieceError(
+                f"Invalid ChessBoard for Rook, expected ChessBoard, given {board!r}"
+            )
+        self.board = board
 
 
+# Ферзь
 class Queen(Chess):
-    pass
+    def __init__(self, x: int, y: int, color: str, board: "ChessBoard", /):
+        if x not in range(8) or y not in range(8):
+            raise ChessPiecePositionError(f"Invalid position for Queen: X: {x}, Y: {y}")
+        self.x = x
+        self.y = y
+
+        if type(color) is not str:
+            raise ChessPieceColorError(
+                f"Invalid color for Queen, expected 'white' or 'black', given {color!r}"
+            )
+        if color not in ("white", "black"):
+            raise ChessPieceColorError(
+                f"Invalid color for Queen, expected 'white' or 'black', given {color!r}"
+            )
+        self.color = color
+
+        if type(board) is not ChessBoard:
+            raise ChessPieceError(
+                f"Invalid ChessBoard for Queen, expected ChessBoard, given {board!r}"
+            )
+        self.board = board
 
 
+# Король
 class King(Chess):
-    pass
+    def __init__(self, x: int, y: int, color: str, board: "ChessBoard", /):
+        if x not in range(8) or y not in range(8):
+            raise ChessPiecePositionError(f"Invalid position for King: X: {x}, Y: {y}")
+        self.x = x
+        self.y = y
+
+        if type(color) is not str:
+            raise ChessPieceColorError(
+                f"Invalid color for King, expected 'white' or 'black', given {color!r}"
+            )
+        if color not in ("white", "black"):
+            raise ChessPieceColorError(
+                f"Invalid color for King, expected 'white' or 'black', given {color!r}"
+            )
+        self.color = color
+
+        if type(board) is not ChessBoard:
+            raise ChessPieceError(
+                f"Invalid ChessBoard for King, expected ChessBoard, given {board!r}"
+            )
+        self.board = board
+
+
+class ChessBoard(Chess):
+
+    def __init__(self):
+        DEFAULT_CHESS_BOARD = [
+            [
+                Rook(0, 0, "black", self),
+                Knight(0, 1, "black", self),
+                Bishop(0, 2, "black", self),
+                Queen(0, 3, "black", self),
+                King(0, 4, "black", self),
+                Bishop(0, 5, "black", self),
+                Knight(0, 6, "black", self),
+                Rook(0, 7, "black", self),
+            ],
+            [
+                Pawn(1, 0, "black", self),
+                Pawn(1, 1, "black", self),
+                Pawn(1, 2, "black", self),
+                Pawn(1, 3, "black", self),
+                Pawn(1, 4, "black", self),
+                Pawn(1, 5, "black", self),
+                Pawn(1, 6, "black", self),
+                Pawn(1, 7, "black", self),
+            ],
+            [None, None, None, None, None, None, None, None],
+            [None, None, None, None, None, None, None, None],
+            [None, None, None, None, None, None, None, None],
+            [None, None, None, None, None, None, None, None],
+            [
+                Pawn(6, 0, "white", self),
+                Pawn(6, 1, "white", self),
+                Pawn(6, 2, "white", self),
+                Pawn(6, 3, "white", self),
+                Pawn(6, 4, "white", self),
+                Pawn(6, 5, "white", self),
+                Pawn(6, 6, "white", self),
+                Pawn(6, 7, "white", self),
+            ],
+            [
+                Rook(7, 0, "white", self),
+                Knight(7, 1, "white", self),
+                Bishop(7, 2, "white", self),
+                Queen(7, 3, "white", self),
+                King(7, 4, "white", self),
+                Bishop(7, 5, "white", self),
+                Knight(7, 6, "white", self),
+                Rook(7, 7, "white", self),
+            ],
+        ]
+        self.board = DEFAULT_CHESS_BOARD
