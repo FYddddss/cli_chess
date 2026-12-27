@@ -533,3 +533,9 @@ class ChessBoard(Chess):
 
         board_obj.board = matrix
         return board_obj
+
+    def __str__(self):
+        for row in self.board:
+            for cell in row:
+                print(cell if cell is not None else ".", end="\n")
+            print()
