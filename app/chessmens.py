@@ -21,6 +21,7 @@ class ChessPieceColorError(ChessPieceError):
 # Пешка
 class Pawn(Chess):
     def __init__(self, x: int, y: int, color: str, board: ChessBoard, /):
+        self.is_first = True
         if x not in range(8) or y not in range(8):
             raise ChessPiecePositionError(f"Invalid position for Pawn: X: {x}, Y: {y}")
         self.x = x
@@ -40,6 +41,53 @@ class Pawn(Chess):
                 f"Invalid ChessBoard for Pawn, excepted ChessBoard gived {board}"
             )
         self.board = board
+
+    def __moves__(self):
+        res = []
+        if self.color == "black":
+            if self.is_first:
+                if self.board.board[self.x + 2][self.y] is None:
+                    res.append((self.x + 2, self.y))
+            if self.x + 1 <= 7 and self.board.board[self.x + 1][self.y] is None:
+                res.append((self.x + 1, self.y))
+            if (
+                self.x + 1 <= 7
+                and self.y <= 7
+                and self.board.board[self.x + 1][self.y + 1] is not None
+            ):
+                res.append((self.x + 1, self.y + 1))
+            if (
+                self.x + 1 <= 7
+                and self.y >= 0
+                and self.board.board[self.x + 1][self.y - 1] is not None
+            ):
+                res.append((self.x + 1, self.y - 1))
+        else:
+            if self.is_first:
+                if self.board.board[self.x - 2][self.y] is None:
+                    res.append((self.x - 2, self.y))
+            if self.x - 1 >= 0 and self.board.board[self.x - 1][self.y] is None:
+                res.append((self.x - 1, self.y))
+            if (
+                self.x - 1 >= 0
+                and self.y <= 7
+                and self.board.board[self.x - 1][self.y + 1] is not None
+            ):
+                res.append((self.x - 1, self.y + 1))
+            if (
+                self.x - 1 >= 0
+                and self.y >= 0
+                and self.board.board[self.x - 1][self.y - 1] is not None
+            ):
+                res.append((self.x - 1, self.y - 1))
+        return tuple(res)
+
+    def __player_move__(self, x: int, y: int):
+        if (x, y) in self.__moves__():
+            self.x = x
+            self.y = y
+        else:
+            return False
 
 
 # Слон
