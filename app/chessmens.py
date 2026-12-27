@@ -50,6 +50,15 @@ class Pawn(Chess):
             )
         self.board = board
 
+    def __to_list__(self):
+        return [self.x, self.y, self.color, self.board, type(self), self.is_first]
+
+    @classmethod
+    def __from_list__(cls, l: list):
+        res = cls(l[0], l[1], l[2], l[3])
+        res.is_first = l[5]
+        return res
+
     def __moves__(self):
         res = []
         if self.color == "black":
@@ -121,6 +130,9 @@ class Pawn(Chess):
         else:
             return False
 
+    def __str__(self):
+        return "P"
+
 
 # Слон
 class Bishop(Chess):
@@ -148,6 +160,16 @@ class Bishop(Chess):
             )
         self.board = board
 
+    def __to_list__(self):
+        return [self.x, self.y, self.color, self.board, type(self)]
+
+    @classmethod
+    def __from_list__(cls, l: list):
+        return cls(l[0], l[1], l[2], l[3])
+
+    def __str__(self):
+        return "B"
+
 
 # Ладья
 class Rook(Chess):
@@ -172,6 +194,13 @@ class Rook(Chess):
                 f"Invalid ChessBoard for Rook, expected ChessBoard, given {board!r}"
             )
         self.board = board
+
+    def __to_list__(self):
+        return [self.x, self.y, self.color, self.board, type(self)]
+
+    @classmethod
+    def __from_list__(cls, l: list):
+        return cls(l[0], l[1], l[2], l[3])
 
     def __moves__(self):
         x = True
@@ -235,6 +264,9 @@ class Rook(Chess):
         else:
             return False
 
+    def __str__(self):
+        return "R"
+
 
 # Конь
 class Knight(Chess):
@@ -259,6 +291,16 @@ class Knight(Chess):
                 f"Invalid ChessBoard for Rook, expected ChessBoard, given {board!r}"
             )
         self.board = board
+
+    def __to_list__(self):
+        return [self.x, self.y, self.color, self.board, type(self)]
+
+    @classmethod
+    def __from_list__(cls, l: list):
+        return cls(l[0], l[1], l[2], l[3])
+
+    def __str__(self):
+        return "N"
 
 
 # Ферзь
@@ -285,6 +327,16 @@ class Queen(Chess):
             )
         self.board = board
 
+    def __to_list__(self):
+        return [self.x, self.y, self.color, self.board, type(self)]
+
+    @classmethod
+    def __from_list__(cls, l: list):
+        return cls(l[0], l[1], l[2], l[3])
+
+    def __str__(self):
+        return "Q"
+
 
 # Король
 class King(Chess):
@@ -309,6 +361,13 @@ class King(Chess):
                 f"Invalid ChessBoard for King, expected ChessBoard, given {board!r}"
             )
         self.board = board
+
+    def __to_list__(self):
+        return [self.x, self.y, self.color, self.board, type(self)]
+
+    @classmethod
+    def __from_list__(cls, l: list):
+        return cls(l[0], l[1], l[2], l[3])
 
     def __moves__(self):
         res = []
@@ -395,10 +454,13 @@ class King(Chess):
             return True
         return False
 
+    def __str__(self):
+        return "K"
+
 
 class ChessBoard(Chess):
 
-    def __init__(self):
+    def __init__(self, board: None):
         DEFAULT_CHESS_BOARD = [
             [
                 Rook(0, 0, "black", self),
@@ -445,4 +507,29 @@ class ChessBoard(Chess):
                 Rook(7, 7, "white", self),
             ],
         ]
-        self.board = DEFAULT_CHESS_BOARD
+        self.board = DEFAULT_CHESS_BOARD if board is None else board
+
+    def __to_list__(self):
+        res = []
+        for row in self.board.board:
+            tmp = []
+            for check in row:
+                if check is not None:
+                    tmp.append(check.__to_list__())
+                else:
+                    tmp.append(check)
+            res.append(tmp)
+        return res
+
+    @classmethod
+    def __from_list__(self, l: list):
+        res = []
+        for row in l:
+            tmp = []
+            for check in row:
+                if check is not None:
+                    tmp.append(check[4].__from_list__(check))
+                else:
+                    tmp.append(check)
+            res.append(tmp)
+        return res
