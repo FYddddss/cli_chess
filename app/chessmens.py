@@ -224,7 +224,7 @@ class Rook(Chess):
                         y_rev = False
                 else:
                     y_rev = False
-        return res
+        return tuple(res)
 
     def __player_move__(self, x, y):
         if (x, y) in self.__moves__():
