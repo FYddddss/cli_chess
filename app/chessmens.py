@@ -535,7 +535,9 @@ class ChessBoard(Chess):
         return board_obj
 
     def __str__(self):
+        res = ""
         for row in self.board:
             for cell in row:
-                print(cell if cell is not None else ".", end="\n")
-            print()
+                res += f"{cell if cell is not None else "."} "
+            res += "\n"
+        return res
