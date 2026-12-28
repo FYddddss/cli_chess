@@ -170,6 +170,92 @@ class Bishop(Chess):
     def __str__(self):
         return "B"
 
+    def __moves__(self):
+        res = []
+        x = True
+        y = True
+        x_rev = True
+        y_rev = True
+        for check in range(1, 8):
+            if x:
+                if (
+                    self.x + check <= 7
+                    and self.y + check <= 7
+                    and self.board.board[self.x + check][self.y + check] is None
+                ):
+                    res.append((self.x + check, self.y + check))
+                elif (
+                    self.x + check <= 7
+                    and self.y + check <= 7
+                    and self.board.board[self.x + check][self.y + check].color
+                    != self.color
+                ):
+                    res.append((self.x + check, self.y + check))
+                    x = False
+                else:
+                    x = False
+            if x_rev:
+                if (
+                    self.x - check >= 0
+                    and self.y - check >= 0
+                    and self.board.board[self.x - check][self.y - check] is None
+                ):
+                    res.append((self.x - check, self.y - check))
+                elif (
+                    self.x - check >= 0
+                    and self.y - check >= 0
+                    and self.board.board[self.x - check][self.y - check].color
+                    != self.color
+                ):
+                    res.append((self.x - check, self.y - check))
+                    x_rev = False
+                else:
+                    x_rev = False
+            if y:
+                if (
+                    self.x + check <= 7
+                    and self.y - check >= 0
+                    and self.board.board[self.x + check][self.y - check] is None
+                ):
+                    res.append((self.x + check, self.y - check))
+                elif (
+                    self.x + check <= 7
+                    and self.y - check >= 0
+                    and self.board.board[self.x + check][self.y - check].color
+                    != self.color
+                ):
+                    res.append((self.x + check, self.y - check))
+                    y = False
+                else:
+                    y = False
+            if y_rev:
+                if (
+                    self.x - check >= 0
+                    and self.y + check <= 7
+                    and self.board.board[self.x - check][self.y + check] is None
+                ):
+                    res.append((self.x - check, self.y + check))
+                elif (
+                    self.x - check >= 0
+                    and self.y + check <= 7
+                    and self.board.board[self.x - check][self.y + check].color
+                    != self.color
+                ):
+                    res.append((self.x - check, self.y + check))
+                    y_rev = False
+                else:
+                    y_rev = False
+        return tuple(res)
+
+    def __player_move__(self, x, y):
+        if (x, y) in self.__moves__():
+            self.board.board[self.x][self.y] = None
+            self.x, self.y = x, y
+            self.board.board[x][y] = self
+            return True
+        else:
+            return False
+
 
 # Ладья
 class Rook(Chess):
