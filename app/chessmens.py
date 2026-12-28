@@ -131,7 +131,7 @@ class Pawn(Chess):
             return False
 
     def __str__(self):
-        return "P"
+        return "P" if self.color == "white" else "p"
 
 
 # Слон
@@ -168,7 +168,7 @@ class Bishop(Chess):
         return cls(l[0], l[1], l[2], board)
 
     def __str__(self):
-        return "B"
+        return "B" if self.color == "white" else "b"
 
     def __moves__(self):
         res = []
@@ -351,7 +351,7 @@ class Rook(Chess):
             return False
 
     def __str__(self):
-        return "R"
+        return "R" if self.color == "white" else "r"
 
 
 # Конь
@@ -386,7 +386,7 @@ class Knight(Chess):
         return cls(l[0], l[1], l[2], board)
 
     def __str__(self):
-        return "N"
+        return "N" if self.color == "white" else "n"
 
     def __moves__(self):
         res = []
@@ -505,7 +505,7 @@ class Queen(Chess):
         return cls(l[0], l[1], l[2], board)
 
     def __str__(self):
-        return "Q"
+        return "Q" if self.color == "white" else "q"
 
     def __moves__(self):
         res = []
@@ -760,7 +760,7 @@ class King(Chess):
         return False
 
     def __str__(self):
-        return "K"
+        return "K" if self.color == "white" else "k"
 
 
 class ChessBoard(Chess):
