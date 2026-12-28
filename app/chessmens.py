@@ -633,6 +633,15 @@ class Queen(Chess):
                     y_rev = False
         return tuple(res)
 
+    def __player_move__(self, x, y):
+        if (x, y) in self.__moves__():
+            self.board.board[self.x][self.y] = None
+            self.x, self.y = x, y
+            self.board.board[x][y] = self
+            return True
+        else:
+            return False
+
 
 # Король
 class King(Chess):
