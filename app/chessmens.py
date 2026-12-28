@@ -865,7 +865,19 @@ class ChessBoard(Chess):
                         white.extend(cell.__moves__())
                     elif cell.color == "black":
                         black.extend(cell.__moves__())
-        return {"white": tuple(white), "black": tuple(white)}
+        return {"white": tuple(white), "black": tuple(black)}
+
+    def all_moves_info(self):
+        white = {}
+        black = {}
+        for row in self.board:
+            for cell in row:
+                if cell is not None:
+                    if cell.color == "white":
+                        white[cell] = cell.__moves__()
+                    else:
+                        black[cell] = cell.__moves__()
+        return {"white": white, "black": black}
 
     def find_king(self):
         white = None
@@ -880,3 +892,11 @@ class ChessBoard(Chess):
                             black = (cell.x, cell.y)
 
         return {"white": white, "black": black}
+
+    def checkmait(self):
+        a = self.all_moves_info()
+        kings = self.find_king()
+        dungers = []
+        for i in a["black"]:
+            if kings["white"] in a["black"][i]:
+                dungers.append(i)
