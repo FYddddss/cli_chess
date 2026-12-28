@@ -507,6 +507,132 @@ class Queen(Chess):
     def __str__(self):
         return "Q"
 
+    def __moves__(self):
+        res = []
+        x = True
+        y = True
+        x_rev = True
+        y_rev = True
+        for check in range(1, 8):
+            if x:
+                if (
+                    self.x + check <= 7
+                    and self.y + check <= 7
+                    and self.board.board[self.x + check][self.y + check] is None
+                ):
+                    res.append((self.x + check, self.y + check))
+                elif (
+                    self.x + check <= 7
+                    and self.y + check <= 7
+                    and self.board.board[self.x + check][self.y + check].color
+                    != self.color
+                ):
+                    res.append((self.x + check, self.y + check))
+                    x = False
+                else:
+                    x = False
+            if x_rev:
+                if (
+                    self.x - check >= 0
+                    and self.y - check >= 0
+                    and self.board.board[self.x - check][self.y - check] is None
+                ):
+                    res.append((self.x - check, self.y - check))
+                elif (
+                    self.x - check >= 0
+                    and self.y - check >= 0
+                    and self.board.board[self.x - check][self.y - check].color
+                    != self.color
+                ):
+                    res.append((self.x - check, self.y - check))
+                    x_rev = False
+                else:
+                    x_rev = False
+            if y:
+                if (
+                    self.x + check <= 7
+                    and self.y - check >= 0
+                    and self.board.board[self.x + check][self.y - check] is None
+                ):
+                    res.append((self.x + check, self.y - check))
+                elif (
+                    self.x + check <= 7
+                    and self.y - check >= 0
+                    and self.board.board[self.x + check][self.y - check].color
+                    != self.color
+                ):
+                    res.append((self.x + check, self.y - check))
+                    y = False
+                else:
+                    y = False
+            if y_rev:
+                if (
+                    self.x - check >= 0
+                    and self.y + check <= 7
+                    and self.board.board[self.x - check][self.y + check] is None
+                ):
+                    res.append((self.x - check, self.y + check))
+                elif (
+                    self.x - check >= 0
+                    and self.y + check <= 7
+                    and self.board.board[self.x - check][self.y + check].color
+                    != self.color
+                ):
+                    res.append((self.x - check, self.y + check))
+                    y_rev = False
+                else:
+                    y_rev = False
+        x = True
+        y = True
+        x_rev = True
+        y_rev = True
+        for check in range(1, 8):
+            if x:
+                if self.x + check <= 7:
+                    if self.board.board[self.x + check][self.y] is None:
+                        res.append((self.x + check, self.y))
+                    elif self.board.board[self.x + check][self.y].color != self.color:
+                        res.append((self.x + check, self.y))
+                        x = False
+                    else:
+                        x = False
+                else:
+                    x = False
+            if x_rev:
+                if self.x - check >= 0:
+                    if self.board.board[self.x - check][self.y] is None:
+                        res.append((self.x - check, self.y))
+                    elif self.board.board[self.x - check][self.y].color != self.color:
+                        res.append((self.x - check, self.y))
+                        x_rev = False
+                    else:
+                        x_rev = False
+                else:
+                    x_rev = False
+            if y:
+                if self.y + check <= 7:
+                    if self.board.board[self.x][self.y + check] is None:
+                        res.append((self.x, self.y + check))
+                    elif self.board.board[self.x][self.y + check].color != self.color:
+                        res.append((self.x, self.y + check))
+                        y = False
+                    else:
+                        y = False
+                else:
+                    y = False
+            if y_rev:
+                if self.y - check >= 0:
+                    if self.board.board[self.x][self.y - check] is None:
+                        res.append((self.x, self.y - check))
+                    elif self.board.board[self.x][self.y - check].color != self.color:
+                        res.append((self.x, self.y - check))
+                        y_rev = False
+                    else:
+                        y_rev = False
+                else:
+                    y_rev = False
+        return tuple(res)
+
 
 # Король
 class King(Chess):
