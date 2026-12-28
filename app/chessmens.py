@@ -26,6 +26,10 @@ class ChessMoveNeedFigureInfo(ChessMoveError):
     pass
 
 
+class ChessWinError(ChessError):
+    pass
+
+
 # Пешка
 class Pawn(Chess):
     def __init__(self, x: int, y: int, color: str, board: "ChessBoard", /):
@@ -751,7 +755,11 @@ class King(Chess):
         return tuple(res)
 
     def __player_move__(self, x, y):
-        if (x, y) in self.__moves__():
+        tmp_move = self.board.all_moves()["black" if self.color == "white" else "white"]
+        if (x, y) in tmp_move:
+            return False
+        tmp = self.__moves__()
+        if (x, y) in tmp:
             self.board.board[self.x][self.y] = None
             self.x = x
             self.y = y
@@ -846,3 +854,29 @@ class ChessBoard(Chess):
                 res += f"{cell if cell is not None else "."} "
             res += "\n"
         return res
+
+    def all_moves(self):
+        white = []
+        black = []
+        for row in self.board:
+            for cell in row:
+                if cell is not None:
+                    if cell.color == "white":
+                        white.extend(cell.__moves__())
+                    elif cell.color == "black":
+                        black.extend(cell.__moves__())
+        return {"white": tuple(white), "black": tuple(white)}
+
+    def find_king(self):
+        white = None
+        black = None
+        for row in self.board:
+            for cell in row:
+                if cell is not None:
+                    if type(cell) is King:
+                        if cell.color == "white":
+                            white = (cell.x, cell.y)
+                        elif cell.color == "black":
+                            black = (cell.x, cell.y)
+
+        return {"white": white, "black": black}
