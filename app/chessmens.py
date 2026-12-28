@@ -302,6 +302,90 @@ class Knight(Chess):
     def __str__(self):
         return "N"
 
+    def __moves__(self):
+        res = []
+        if (
+            self.x + 2 <= 7
+            and self.y + 1 <= 7
+            and (
+                self.board.board[self.x + 2][self.y + 1] is None
+                or self.board.board[self.x + 2][self.y + 1].color != self.color
+            )
+        ):
+            res.append((self.x + 2, self.y + 1))
+        if (
+            self.x + 2 <= 7
+            and self.y - 1 >= 0
+            and (
+                self.board.board[self.x + 2][self.y - 1] is None
+                or self.board.board[self.x + 2][self.y - 1].color != self.color
+            )
+        ):
+            res.append((self.x + 2, self.y - 1))
+        if (
+            self.x - 2 >= 0
+            and self.y + 1 <= 7
+            and (
+                self.board.board[self.x - 2][self.y + 1] is None
+                or self.board.board[self.x - 2][self.y + 1].color != self.color
+            )
+        ):
+            res.append((self.x - 2, self.y + 1))
+        if (
+            self.x - 2 >= 0
+            and self.y - 1 >= 0
+            and (
+                self.board.board[self.x - 2][self.y - 1] is None
+                or self.board.board[self.x - 2][self.y - 1].color != self.color
+            )
+        ):
+            res.append((self.x - 2, self.y - 1))
+        if (
+            self.x - 1 >= 0
+            and self.y + 2 <= 7
+            and (
+                self.board.board[self.x - 1][self.y + 2] is None
+                or self.board.board[self.x - 1][self.y + 2].color != self.color
+            )
+        ):
+            res.append((self.x - 1, self.y + 2))
+        if (
+            self.x + 1 <= 7
+            and self.y + 2 <= 7
+            and (
+                self.board.board[self.x + 1][self.y + 2] is None
+                or self.board.board[self.x + 1][self.y + 2].color != self.color
+            )
+        ):
+            res.append((self.x + 1, self.y + 2))
+        if (
+            self.x + 1 <= 7
+            and self.y - 2 >= 0
+            and (
+                self.board.board[self.x + 1][self.y - 2] is None
+                or self.board.board[self.x + 1][self.y - 2].color != self.color
+            )
+        ):
+            res.append((self.x + 1, self.y - 2))
+        if (
+            self.x - 1 >= 0
+            and self.y - 2 >= 0
+            and (
+                self.board.board[self.x - 1][self.y - 2] is None
+                or self.board.board[self.x - 1][self.y - 2].color != self.color
+            )
+        ):
+            res.append((self.x - 1, self.y - 2))
+        return tuple(res)
+
+    def __player_move__(self, x, y):
+        if (x, y) in self.__moves__():
+            self.board.board[self.x][self.y] = None
+            self.x, self.y = x, y
+            self.board.board[x][y] = self
+            return True
+        return False
+
 
 # Ферзь
 class Queen(Chess):
